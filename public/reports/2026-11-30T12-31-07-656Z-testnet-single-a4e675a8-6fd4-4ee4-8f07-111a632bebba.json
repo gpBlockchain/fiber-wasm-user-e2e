@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-30T12:31:07.656Z",
+  "source": "ci",
+  "summary": {
+    "runId": "a4e675a8-6fd4-4ee4-8f07-111a632bebba",
+    "scenario": "testnet-single",
+    "status": "success",
+    "startedAt": "2026-11-30T12:25:53.194Z",
+    "endedAt": "2026-11-30T12:31:07.642Z",
+    "durationMs": 314448
+  },
+  "metrics": {
+    "graphChannelCount": 287,
+    "connectPeerMs": 1107,
+    "channelReadyMs": 48532,
+    "graphSyncMs": 697,
+    "sendPaymentMs": 192578,
+    "restartRecoveryMs": 1189,
+    "restartPaymentMs": 2263,
+    "shutdownMs": 61281
+  },
+  "steps": [
+    {
+      "id": "start",
+      "label": "Start WASM Fiber",
+      "status": "success",
+      "startedAt": "2026-11-30T12:25:53.208Z",
+      "endedAt": "2026-11-30T12:25:56.191Z",
+      "durationMs": 2983,
+      "durationSeconds": 2.983
+    },
+    {
+      "id": "node-info",
+      "label": "node_info",
+      "status": "success",
+      "startedAt": "2026-11-30T12:25:56.197Z",
+      "endedAt": "2026-11-30T12:25:56.227Z",
+      "durationMs": 30,
+      "durationSeconds": 0.03
+    },
+    {
+      "id": "graph-channels",
+      "label": "graph_channels",
+      "status": "success",
+      "startedAt": "2026-11-30T12:25:56.236Z",
+      "endedAt": "2026-11-30T12:25:56.267Z",
+      "durationMs": 31,
+      "durationSeconds": 0.031
+    },
+    {
+      "id": "connect-peer",
+      "label": "connect_peer",
+      "status": "success",
+      "startedAt": "2026-11-30T12:25:56.278Z",
+      "endedAt": "2026-11-30T12:25:57.385Z",
+      "durationMs": 1107,
+      "durationSeconds": 1.107
+    },
+    {
+      "id": "open-channel",
+      "label": "open_channel",
+      "status": "success",
+      "startedAt": "2026-11-30T12:25:57.436Z",
+      "endedAt": "2026-11-30T12:25:57.511Z",
+      "durationMs": 75,
+      "durationSeconds": 0.075
+    },
+    {
+      "id": "channel-ready",
+      "label": "Wait ChannelReady",
+      "status": "success",
+      "startedAt": "2026-11-30T12:25:57.526Z",
+      "endedAt": "2026-11-30T12:26:46.058Z",
+      "durationMs": 48532,
+      "durationSeconds": 48.532
+    },
+    {
+      "id": "graph-sync",
+      "label": "Wait graph sync",
+      "status": "success",
+      "startedAt": "2026-11-30T12:26:46.073Z",
+      "endedAt": "2026-11-30T12:26:46.770Z",
+      "durationMs": 697,
+      "durationSeconds": 0.697
+    },
+    {
+      "id": "send-payment",
+      "label": "send_payment",
+      "status": "success",
+      "startedAt": "2026-11-30T12:26:46.795Z",
+      "endedAt": "2026-11-30T12:29:59.373Z",
+      "durationMs": 192578,
+      "durationSeconds": 192.578
+    },
+    {
+      "id": "stop",
+      "label": "Stop Fiber",
+      "status": "success",
+      "startedAt": "2026-11-30T12:29:59.387Z",
+      "endedAt": "2026-11-30T12:29:59.421Z",
+      "durationMs": 34,
+      "durationSeconds": 0.034
+    },
+    {
+      "id": "restart",
+      "label": "Restart Fiber",
+      "status": "success",
+      "startedAt": "2026-11-30T12:29:59.431Z",
+      "endedAt": "2026-11-30T12:30:02.858Z",
+      "durationMs": 3427,
+      "durationSeconds": 3.427
+    },
+    {
+      "id": "restart-recovery",
+      "label": "Recover peers/channels",
+      "status": "success",
+      "startedAt": "2026-11-30T12:30:02.866Z",
+      "endedAt": "2026-11-30T12:30:04.055Z",
+      "durationMs": 1189,
+      "durationSeconds": 1.189
+    },
+    {
+      "id": "restart-payment",
+      "label": "Send payment after restart",
+      "status": "success",
+      "startedAt": "2026-11-30T12:30:04.070Z",
+      "endedAt": "2026-11-30T12:30:06.333Z",
+      "durationMs": 2263,
+      "durationSeconds": 2.263
+    },
+    {
+      "id": "shutdown",
+      "label": "shutdown_channel",
+      "status": "success",
+      "startedAt": "2026-11-30T12:30:06.346Z",
+      "endedAt": "2026-11-30T12:31:07.627Z",
+      "durationMs": 61281,
+      "durationSeconds": 61.281
+    }
+  ]
+}
