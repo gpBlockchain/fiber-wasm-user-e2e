@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 
+import { collectSensitiveEnvValues, createBrowserDiagnostics } from "./ci-diagnostics.mjs";
+
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const reportsDir = path.join(rootDir, "public", "reports");
 const reportIndexPath = path.join(reportsDir, "index.json");
@@ -12,9 +14,21 @@ const port = Number(process.env.CI_VITE_PORT ?? 5173);
 const baseUrl = `http://127.0.0.1:${port}/fiber-wasm-user-e2e/`;
 const scenario = process.env.CI_SCENARIO ?? "testnet-single";
 const timeoutMs = Number(process.env.CI_SCENARIO_TIMEOUT_MS ?? 30 * 60 * 1000);
+const diagnostics = createBrowserDiagnostics({
+  secrets: collectSensitiveEnvValues(process.env)
+});
 
 let viteServer;
 let browser;
+let diagnosticsPrinted = false;
+
+function printDiagnosticsOnce() {
+  if (diagnosticsPrinted) {
+    return;
+  }
+  diagnosticsPrinted = true;
+  console.error(diagnostics.formatReport());
+}
 
 try {
   await mkdir(reportsDir, { recursive: true });
@@ -31,6 +45,7 @@ try {
 
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
+  diagnostics.attachToPage(page);
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   await page.locator("#scenario").selectOption(scenario);
   await applyEnvironmentConfig(page);
@@ -54,8 +69,12 @@ try {
         report.summary?.lastError ?? "no error detail recorded"
       }`
     );
+    printDiagnosticsOnce();
     process.exitCode = 1;
   }
+} catch (error) {
+  printDiagnosticsOnce();
+  throw error;
 } finally {
   await browser?.close();
   await viteServer?.close();

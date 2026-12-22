@@ -9,13 +9,14 @@ export class FiberClient {
 
   constructor(
     private readonly name = "fiber",
-    private readonly onRpcLog?: (entry: RpcLog) => void
+    private readonly onRpcLog?: (entry: RpcLog) => void,
+    private readonly createFiber: () => FiberInstance = () => new Fiber()
   ) {}
 
   async startFiber(config: FlowConfig): Promise<void> {
     await this.stopFiber();
 
-    this.fiber = new Fiber();
+    this.fiber = this.createFiber();
     await this.fiber.start(
       config.configYaml,
       hexToBytes(config.fiberSecretKeyHex),
@@ -32,9 +33,12 @@ export class FiberClient {
       return;
     }
 
-    await this.fiber.stop();
-    exposeDebugFiber(this.name, undefined);
-    this.fiber = null;
+    try {
+      await this.fiber.stop();
+    } finally {
+      exposeDebugFiber(this.name, undefined);
+      this.fiber = null;
+    }
   }
 
   async invoke<T = unknown>(name: string, args: unknown[] = []): Promise<T> {
@@ -192,6 +196,10 @@ function bytesToHex(bytes: Uint8Array): string {
 }
 
 function exposeDebugFiber(name: string, fiber: FiberInstance | undefined): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
   const debugWindow = window as typeof window & {
     fibers?: Record<string, FiberInstance | undefined>;
   };
