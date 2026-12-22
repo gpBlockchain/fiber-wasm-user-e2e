@@ -52,6 +52,8 @@ jobs:
         uses: sarisia/actions-status-discord@v1
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          status: success
+          noprefix: true
           title: "Daily Fiber WASM Scenario Succeeded"
           description: "Successfully ran the daily Fiber WASM scenario and updated reports on ${{ github.ref_name }}. Triggered by ${{ github.actor }}."
           color: 0x00ff00
@@ -62,6 +64,8 @@ jobs:
         uses: sarisia/actions-status-discord@v1
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          status: failure
+          noprefix: true
           content: "<@802020984097734656>"
           title: "Daily Fiber WASM Scenario Failed"
           description: "Daily Fiber WASM scenario failed or report update did not complete. Check run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."
