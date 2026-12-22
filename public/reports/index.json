@@ -1,7 +1,18 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T02:07:27.164Z",
+  "updatedAt": "2026-12-22T02:14:40.101Z",
   "reports": [
+    {
+      "runId": "4bbcff9c-3761-48c1-a820-8e6b6b8210c6",
+      "scenario": "testnet-single",
+      "status": "success",
+      "startedAt": "2026-12-22T02:09:57.759Z",
+      "endedAt": "2026-12-22T02:14:39.269Z",
+      "durationMs": 281510,
+      "generatedAt": "2026-12-22T02:14:39.280Z",
+      "source": "ci",
+      "file": "reports/2026-12-22T02-14-39-280Z-testnet-single-4bbcff9c-3761-48c1-a820-8e6b6b8210c6.json"
+    },
     {
       "runId": "bb3ea94d-7413-41b7-8c89-5377ef1b0139",
       "scenario": "testnet-single",
@@ -986,17 +997,6 @@
       "generatedAt": "2026-09-25T02:12:54.617Z",
       "source": "ci",
       "file": "reports/2026-09-25T02-12-54-617Z-testnet-single-4d0e1051-29d4-4a4e-92b9-e6712b5f72d2.json"
-    },
-    {
-      "runId": "45b565a6-cffa-46ab-976f-8e31383d756e",
-      "scenario": "testnet-single",
-      "status": "success",
-      "startedAt": "2026-09-24T02:07:36.728Z",
-      "endedAt": "2026-09-24T02:15:30.857Z",
-      "durationMs": 474129,
-      "generatedAt": "2026-09-24T02:15:30.869Z",
-      "source": "ci",
-      "file": "reports/2026-09-24T02-15-30-869Z-testnet-single-45b565a6-cffa-46ab-976f-8e31383d756e.json"
     }
   ]
 }
