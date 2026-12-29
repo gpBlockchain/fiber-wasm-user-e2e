@@ -1,7 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T02:08:05.437Z",
+  "updatedAt": "2026-12-29T02:11:13.994Z",
   "reports": [
+    {
+      "runId": "795e7ec6-e982-4150-b192-d6901099bfa1",
+      "scenario": "testnet-single",
+      "status": "failed",
+      "startedAt": "2026-12-29T02:08:03.127Z",
+      "endedAt": "2026-12-29T02:11:13.608Z",
+      "durationMs": 190481,
+      "lastError": "Uncaught RuntimeError: unreachable",
+      "generatedAt": "2026-12-29T02:11:13.630Z",
+      "source": "ci",
+      "file": "reports/2026-12-29T02-11-13-630Z-testnet-single-795e7ec6-e982-4150-b192-d6901099bfa1.json"
+    },
     {
       "runId": "c50dd419-c2af-42ea-87c7-01d3256c75fb",
       "scenario": "testnet-single",
@@ -986,17 +998,6 @@
       "generatedAt": "2026-10-02T02:22:05.478Z",
       "source": "ci",
       "file": "reports/2026-10-02T02-22-05-478Z-testnet-single-c44da3f1-c000-4627-9553-74b8103bd3f3.json"
-    },
-    {
-      "runId": "3729e4e6-0206-4b89-88ad-d5adc572e088",
-      "scenario": "testnet-single",
-      "status": "success",
-      "startedAt": "2026-10-01T02:18:22.172Z",
-      "endedAt": "2026-10-01T02:27:10.204Z",
-      "durationMs": 528032,
-      "generatedAt": "2026-10-01T02:27:10.212Z",
-      "source": "ci",
-      "file": "reports/2026-10-01T02-27-10-212Z-testnet-single-3729e4e6-0206-4b89-88ad-d5adc572e088.json"
     }
   ]
 }
