@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/test-peer-connection-target.mjs && node --test scripts/test-commit-report.mjs scripts/test-ci-diagnostics.mjs scripts/test-fiber-client.mjs",
+    "test": "node scripts/test-peer-connection-target.mjs && node --test scripts/test-commit-report.mjs scripts/test-ci-diagnostics.mjs scripts/test-fiber-client.mjs scripts/test-default-config.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "ci:scenario": "node scripts/run-scenario-ci.mjs",
     "fiber-js:local": "bash scripts/use-local-fiber-js.sh",
@@ -21,6 +21,7 @@
   "devDependencies": {
     "playwright": "^1.59.1",
     "typescript": "^5.7.2",
-    "vite": "^6.0.0"
+    "vite": "^6.0.0",
+    "yaml": "^2.9.1"
   }
 }
