@@ -1,7 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T02:11:13.994Z",
+  "updatedAt": "2026-12-30T02:19:58.985Z",
   "reports": [
+    {
+      "runId": "fcc2fbe7-7e78-450b-88b9-3b5821f34624",
+      "scenario": "testnet-single",
+      "status": "failed",
+      "startedAt": "2026-12-30T02:04:53.256Z",
+      "endedAt": "2026-12-30T02:19:58.943Z",
+      "durationMs": 905687,
+      "lastError": "New channel did not reach ChannelReady before timeout.",
+      "generatedAt": "2026-12-30T02:19:58.950Z",
+      "source": "ci",
+      "file": "reports/2026-12-30T02-19-58-950Z-testnet-single-fcc2fbe7-7e78-450b-88b9-3b5821f34624.json"
+    },
     {
       "runId": "795e7ec6-e982-4150-b192-d6901099bfa1",
       "scenario": "testnet-single",
@@ -987,17 +999,6 @@
       "generatedAt": "2026-10-03T02:15:27.713Z",
       "source": "ci",
       "file": "reports/2026-10-03T02-15-27-713Z-testnet-single-8faafb9a-0626-4997-b3ce-8ebe8e9f47cf.json"
-    },
-    {
-      "runId": "c44da3f1-c000-4627-9553-74b8103bd3f3",
-      "scenario": "testnet-single",
-      "status": "success",
-      "startedAt": "2026-10-02T02:12:35.849Z",
-      "endedAt": "2026-10-02T02:22:05.462Z",
-      "durationMs": 569613,
-      "generatedAt": "2026-10-02T02:22:05.478Z",
-      "source": "ci",
-      "file": "reports/2026-10-02T02-22-05-478Z-testnet-single-c44da3f1-c000-4627-9553-74b8103bd3f3.json"
     }
   ]
 }
